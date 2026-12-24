@@ -1,0 +1,63 @@
+PC-21 scattering study | EMForm | 2026-12-24
+SPDX-License-Identifier: GPL-3.0-only
+
+The combined PC-21 viewer, modifications, project sources and project
+simulation data are offered under the GNU General Public License, version 3.
+See COPYING for the full text, including the exclusion of warranty to the
+extent permitted by law. Preserve these notices and identify any changes.
+Pre-existing files keep their respective licences and notices.
+
+AIRCRAFT MODEL
+FlightGear PC-21, status 1.5.2, PC-21/Models/PC-21.ac, geometry only.
+https://mirrors.ibiblio.org/pub/mirrors/flightgear/ftp/Aircraft-2024/PC-21.zip
+SHA-256 of upstream archive:
+81d6f9a875fa21849e9ecba1c2393ce163d5314e946479277cd4c72fbdf7d049
+SHA-256 of geometry/PC-21.ac (unmodified original):
+89b3853663812177e78758ab5c8fa701095963c9ee325bb499a1e03020c58394
+Package credits from PC-21-set.xml:
+Petar Jedvaj, Ernest Teuscher, Rob Dosogne, Johan G, Erik Hofman,
+David Culp and Gary Brown. These are package credits, not claims about
+individual authorship of the mesh. The wiki also credits Stuart Cassie.
+
+The upstream archive includes the GNU GPL version 3 in PC-21/License.txt;
+COPYING is a byte-for-byte copy. The FlightGear project wiki lists this
+aircraft in GPLv3+ and specifically excludes GPLv2:
+https://wiki.flightgear.org/w/index.php?title=Pilatus_PC-21&oldid=101828
+The combined work uses version 3. This does not narrow any additional
+permissions available for the original model. No GPLv2 option is offered.
+The textures, liveries, simulator code, audio and other aircraft assets
+are excluded. The names identify the model and its source; no trademark
+licence or endorsement by the manufacturer, FlightGear or contributors
+is implied. This is a simplified simulation model, not manufacturer CAD.
+
+CHANGES BY THE PC-21 SCATTERING STUDY PROJECT
+2026-12-14 to 2026-12-22: selected the exterior, closed openings, repaired
+interfaces and developed curved-patch meshes, simulations and a bilingual
+viewer. Added licence and source displays.
+2026-12-23: replaced the early approximation with the EMForm exterior.
+Created the CheckBand295 mesh (200 MHz) and VerifyH mesh (3 GHz), new
+currents, far fields, the 200 MHz T-matrix, live evaluation and flight
+traces, including Multidynamic. Station symbols are schematic.
+2026-12-24: clarified three statistical tooltips. Packaged study inputs,
+the original matrix, standalone rebuild and bilingual source access.
+The study is not a measurement, a global convergence certification or a
+manufacturer performance specification. See README.md for numerical scope.
+
+LIBRARIES (UNMODIFIED)
+Three.js 0.160.0, MIT, copyright 2010-2023 three.js authors.
+https://github.com/mrdoob/three.js/tree/r160
+See LAB/temp/three.LICENSE and third_party/three/.
+Lucide 0.468.0, ISC, copyright Lucide Contributors; portions derived
+from Feather, copyright Cole Bemis, MIT.
+https://github.com/lucide-icons/lucide/tree/0.468.0
+https://lucide.dev/license
+See LAB/temp/lucide.LICENSE, Feather.LICENSE and third_party/lucide/.
+These notices and the full applicable licence texts are also accessible
+in the viewer. See third_party/versions.json for the pinned npm releases.
+
+SOURCE
+The complete viewer source, numerical inputs, editable mesh coordinates
+and build instructions accompany this edition. The full ZIP includes them.
+See README.md and build.cjs at the root. When redistributing the viewer,
+preserve the notices and provide corresponding source in accordance with
+COPYING; the complete package is the simplest way to do this.
