@@ -1,0 +1,100 @@
+#flightOptions h2{color:#006959;margin-bottom:12px}
+.liveRow{display:flex;align-items:center;justify-content:space-between;margin:9px 0}
+#flightOptions .liveRow label{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#flightOptions #passN{margin:0;width:67px;padding:4px}
+#liveTime{font-size:12px;line-height:1.55;color:#006959;margin-bottom:7px}
+#sitesLegend{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}
+#sitesLegend span{font-size:12px;font-weight:600;white-space:nowrap}
+#sitesLegend span:before{content:"";display:inline-block;width:11px;border-top:3px solid;margin-right:4px;vertical-align:middle}
+#flightOptions .passSwitch{display:flex;gap:2px;background:#edf2f2;padding:3px;border-radius:5px;margin:12px 0}
+#flightOptions .passSwitch button{flex:1;padding:4px;gap:5px;border:1px solid transparent;color:#4b6069;font-size:13px}
+#flightOptions .passSwitch button[aria-pressed=true]{color:#006558;background:#fff;border-color:#aecbc6;box-shadow:0 1px 2px #17291d0a}
+.passPol{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+#plan{margin-top:12px;border-top:1px solid #dfe5e5}
+#ground{width:100%;height:174px;display:block;cursor:pointer}
+#flightOptions .ck{margin:0}
+#tracks.passPage:not([hidden]){display:grid;grid-template-rows:auto minmax(246px,1fr) auto auto auto clamp(178px,24vh,360px);padding:0 16px}
+#tracks.passPage #passChart,#tracks.passPage #passMap{width:100%;height:100%;min-height:0;min-width:0}
+#tracks.passPage:not([hidden]){grid-template-columns:minmax(0,min(56%,var(--map-width,56%))) minmax(0,1fr);column-gap:6px}
+#passHeading,#passMap,#passScale{grid-column:1}
+#scrub,#traceHead,#passChart,#passAnalysis{grid-column:1/-1}
+#pose{grid-area:1/2/4/3;min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#poseTop,#poseTools{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;color:#405964}
+#poseTop{padding:14px 0 3px}#poseTop b{font-size:15px;color:#202b31}
+#poseFrame{position:relative;overflow:hidden;background:linear-gradient(180deg,#f8fbfc,#eff5f5)}
+#tracks #pose3d{cursor:grab;height:100%;touch-action:none;position:absolute;inset:0}
+#tracks #pose3d:active{cursor:grabbing}
+#poseFrame span{pointer-events:none;position:absolute;font-weight:600;font-size:12px;color:#435d66;transform:translate(-50%,-50%);text-shadow:1px 1px 1px white,-1px -1px 1px white}
+#poseFrame #poseRadar{color:#96420b}
+#poseFrame span{white-space:nowrap}
+#poseTools{padding:6px 0;justify-content:end}#poseScale{margin-right:auto;font-size:11px}
+#poseTools button{border:1px solid #d5dedd;width:26px;height:26px;padding:3px}
+#passHeading,#traceHead,#scrub,#traces,#passScale,#passTicks{display:flex;align-items:center}
+#passHeading,#traceHead{justify-content:space-between;gap:5px 16px;flex-wrap:wrap;font-size:15px}
+#passHeading{padding:14px 0 3px}
+#passCoordinates{font-size:13px;color:#405964}
+#passScale{gap:12px;justify-content:center;align-items:flex-start;font-size:12px;padding:3px 0 12px;color:#455960}
+#passScale>div{flex:0 1 415px}
+#passBar{height:9px}
+#passTicks{justify-content:space-between;margin-top:3px}
+#passUnit{font-weight:600;white-space:nowrap;line-height:12px}
+#scrub{border-block:1px solid #d5dedd;padding:8px 0;gap:6px}
+#scrub button{width:32px;height:32px;color:#1f4949;flex:none;border:1px solid #d5dedd}
+#scrub input{flex:1;min-width:32px;cursor:pointer}
+#scrub select{margin:0;width:66px;padding:4px;height:32px}
+#scrub #runPass{background:#087667;color:white;border:0}
+#runPass[aria-pressed=false] svg:last-child,#runPass[aria-pressed=true] svg:first-child{display:none}
+#passTime{text-align:right;font-size:14px;font-weight:600;width:80px;color:#006459}
+#traceHead{padding:12px 0 0}
+#traces{gap:12px;font-size:13px}
+#traces span{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+#traces span:before{content:"";width:13px;height:3px;background:currentColor}
+body.inPass #detail div{padding:4px 0}
+body.inPass #meta{font-size:12px}
+@container(max-width:670px){
+ #passHeading,#traceHead{font-size:14px;align-items:start;gap:3px;padding:8px 0 1px;flex-direction:column}
+ #passCoordinates,#traces{font-size:12px}#traces{gap:9px}
+ #scrub{gap:3px;padding:5px 0}#scrub button{width:28px;height:29px;padding:2px}
+ #scrub select{width:49px;height:29px;font-size:12px;padding:1px}#passTime{font-size:12px;width:62px}
+ #passScale{font-size:11px;padding:0 0 6px}
+}
+@media(max-width:780px){
+ #tracks.passPage:not([hidden]){padding:0 8px;grid-template-rows:auto minmax(166px,1.3fr) auto auto auto minmax(119px,1fr)}
+ #flightOptions:not([hidden]){display:grid;grid-template-columns:1fr 1.3fr;gap:6px 12px;align-items:end}
+ #flightOptions h2,#flightOptions>label:first-of-type,#flightOptions .passSwitch,#flightOptions>#plan,#flightOptions>.row{grid-column:1/-1}
+ #flightOptions h2,#flightOptions label,#flightOptions .passSwitch{margin:0}
+ .passPol{gap:6px;grid-template-columns:1fr 1.3fr}
+ #flightOptions select{font-size:13px;padding:4px 2px}#plan{margin-top:3px}#ground{height:165px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #flightOptions:not([hidden]){display:block}#flightOptions .passSwitch{margin:8px 0}
+}
+@media(max-width:970px){
+ #tracks.passPage:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(164px,1fr) auto 165px auto auto 135px}
+ #pose{grid-area:4/1/5/2;position:relative;display:block}
+ #poseFrame{height:100%}#poseTop,#poseTools{position:absolute;z-index:1;left:4px;right:4px;top:3px;padding:0;pointer-events:none}
+ #poseTop b{font-size:12px}#poseTools{top:auto;bottom:2px}#poseTools button{pointer-events:auto;background:white}
+ #scrub{position:sticky;bottom:0;background:white;z-index:2}
+ body.inPass aside{height:27%}
+}
+@media(min-width:781px) and (max-width:970px){body.inPass aside{height:100%}}
+#tracks.passPage{position:relative}
+#tracks.passPage.withCorr:not([hidden]){grid-template-rows:auto clamp(250px,45vh,700px) auto auto auto clamp(178px,24vh,360px) auto}
+#passAnalysis{border-top:1px solid #d5dadb;padding:12px 0 25px;min-width:0}
+#passAnalysis .row button,#flightOptions #toAnalysis{height:28px;min-height:28px;width:30px;flex:none;padding:2px;color:#07695e}
+#passAnalysis .muted,#passStats{font-size:12px;line-height:1.55}
+#passStats{margin:8px 0}
+#flightOptions #corr{margin-top:7px}
+#flightOptions #durationOptions button{font-size:12px;padding:3px;min-height:28px}
+#flightOptions #durationOptions{gap:4px}
+#flightOptions #corr .ck{margin:9px 0}
+#flightOptions #corr .row{margin-bottom:8px}
+#passAnalysis #flightPlot{height:clamp(195px,26vh,360px)}
+@media(max-width:970px){
+ #tracks.passPage.withCorr:not([hidden]){grid-template-rows:auto 175px auto 165px auto auto 135px auto}
+ #flightOptions>.row,#flightOptions #corr,#flightOptions .liveRow,#flightOptions #liveTime,#flightOptions>label:has(#stationCount){grid-column:1/-1}
+ #flightOptions .liveRow{margin:0}
+ #flightOptions .row:first-of-type{margin:0}
+ #passAnalysis .row{align-items:flex-start}
+ #passAnalysis .row h2{font-size:13px}
+}

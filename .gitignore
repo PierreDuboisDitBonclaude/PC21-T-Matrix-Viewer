@@ -1,0 +1,7 @@
+/matrix/q295_N40.mat
+/LAB/temp/showcase/*ctrl.raw
+/LAB/temp/showcase/viewer-packet.json
+/LAB/temp/showcase/viewer-audit.json
+*.partial
+.DS_Store
+Thumbs.db

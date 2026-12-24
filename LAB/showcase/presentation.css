@@ -1,0 +1,92 @@
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:10;background:#f4f6f6;font-weight:600;color:#145850}
+#hint{position:fixed;z-index:12;max-width:min(360px,calc(100vw - 20px));font-size:13px;line-height:1.55;padding:12px 14px;border:1px solid #264841;background:#143631;color:white;box-shadow:0 6px 20px #173a3826;border-radius:6px;white-space:pre-line;pointer-events:none}
+#flightOptions .explain,.explain{vertical-align:middle;display:inline-flex;color:#32635f;min-height:20px;align-items:center;width:22px;height:22px;padding:1px;border:0;margin:0 0 0 3px;flex:none;cursor:help}
+.explain svg{width:16px;height:16px}button.explain:hover,button.explain:focus-visible{background:#d9eeeb}
+.liveTitle{color:#00695e;font-weight:600}#flightOptions .liveRow label{gap:4px}
+#flightOptions #passN{width:55px}#flightOptions #corr{padding-top:10px}
+#sitesLegend span,#traces span{font-size:14px}
+#poseFrame span[id^=site]{font-size:15px;font-weight:700;text-shadow:0 0 3px white,0 1px 2px white}
+.isMoving #poseFrame :is(#poseRadar,#poseTarget,span[id^=site]){font-size:13px;font-weight:700;line-height:17px;padding:0 3px;background:#f8fbfce0;border-radius:3px}
+.isMoving #poseFrame #poseTarget{color:#16434e}
+#passHeading{padding-right:14px}
+#passAnalysis{padding-bottom:18px}
+#passAnalysis .plotHead{align-items:center;font-size:14px;padding-block:6px 2px}
+#traceHead strong{display:flex;align-items:center}
+#movingLegend:not([hidden]){display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px}
+#movingLegend span{display:inline-block;width:136px;height:10px;border:1px solid #163f4925}
+#movingChoice:not([hidden]){padding-bottom:6px}
+.caption{display:inline-flex;align-items:center}
+@container (max-width:780px){
+ #traceHead,#passHeading{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:4px;padding-block:6px}
+ #sitesLegend,#traces{max-width:100%;flex-wrap:wrap}
+ #sitesLegend{gap:4px 12px}
+ #sitesLegend span{font-size:12px}
+ #traceHead .caption{flex-wrap:wrap}
+}
+@media(max-width:780px){
+ #passElevation{grid-column:1/-1}
+ #flightOptions .row{flex-wrap:wrap}
+}
+#traceHead{min-height:max-content}
+#pairKey{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:14px;font-weight:600;margin:2px 0 6px}
+#keyA{color:#085e90}#keyB{color:#be4923}
+#passAnalysis #quantityHead{justify-content:flex-start}
+#stepper .row:first-child{flex-wrap:wrap}
+#detail dd{font-size:13px}
+#reset{justify-content:flex-start;column-gap:13px}
+#inside.active{background:#dff1ed}
+#look{min-height:18px}
+#levelSettings input{min-width:0}
+#cap,#legend{background:#f4f6f6ef}
+#legend{pointer-events:none}
+#flightOptions #passStats{font-size:12px}
+#cap{max-width:calc(100% - 69px)}
+#lagCaption{line-height:1.5}
+@media(max-width:780px){
+ #stepper .row:first-child label{display:block}
+ #stepper{display:block}
+ #stepper .row{margin-top:0!important}
+ #traceHead{gap:4px 12px}
+ #sitesLegend span,#traces span{font-size:12px}
+ #liveTime{margin-bottom:5px}
+ #poseFrame span[id^=site]{font-size:13px}
+ #cap{left:4px;top:3px}
+ #passAnalysis .plotHead{font-size:13px}
+ #flightOptions label{margin-bottom:6px}
+}
+@media(max-width:970px){
+ #tracks.passPage:not([hidden]),#tracks.passPage.withCorr:not([hidden]){
+  grid-template-rows:max-content minmax(164px,1fr) max-content var(--pose-h,165px) max-content max-content 152px;
+  grid-auto-rows:max-content
+ }
+ #tracks.isMoving{--pose-h:clamp(280px,62vw,370px)}
+ #sitesLegend:not([hidden]){display:grid;grid-template-columns:repeat(3,max-content);gap:4px 10px}
+ #traceHead:has(#sitesLegend:not([hidden])){min-height:76px}
+}
+@media(max-width:359px){
+ #sitesLegend:not([hidden]){grid-template-columns:repeat(2,max-content)}
+ #traces{gap:4px 7px}
+ #scrub button{width:24px}
+ #passTime{font-size:11px;width:54px}
+}
+@media(max-height:500px){
+ #cap strong{font-size:13px}
+ #sub{font-size:11px;margin-top:1px}
+ #legend{bottom:1px;font-size:12px}
+ #tools{top:3px;gap:0}
+ #tools button{height:26px}
+}
+#stageKeys{display:flex;gap:3px;margin-top:5px}
+#stageKeys button{background:#eef3f3;color:#37535b;font-size:12px;font-weight:600;min-width:0;flex:1;padding:5px 1px}
+#stageKeys button[aria-pressed=true]{background:#006c5f;color:white}
+#stageKeys button:hover{box-shadow:inset 0 0 0 1px #007065}
+#stageLabel{white-space:nowrap;font-size:13px}
+#stepper .row:first-child{flex-wrap:wrap;gap:3px}
+#scaleChoice{margin:0;line-height:1.3}
+#scaleChoice button.explain{margin:0}
+#compare .phase{flex-wrap:wrap;justify-content:space-between;gap:3px}
+#compare .phase input{margin:0}
+#stageKeys button{font-variant-numeric:tabular-nums}
+#passTicks{font-variant-numeric:tabular-nums;gap:4px}
+#meshDiff{border-left:3px solid #ec7424;padding-left:7px;margin:6px 0}
+@media(max-width:780px){#stepper:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px}#stageKeys{grid-column:1/-1}#stageKeys button{min-height:28px}}

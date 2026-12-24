@@ -1,0 +1,6 @@
+* -text
+*.part1 binary
+*.part2 binary
+*.part3 binary
+*.raw binary
+PC21_data_*.js binary

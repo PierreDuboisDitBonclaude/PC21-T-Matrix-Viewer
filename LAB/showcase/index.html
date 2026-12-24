@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC-21 | Strom- und Fernfeldanalyse</title>
+<style>
+*{box-sizing:border-box;letter-spacing:0}body{margin:0;color:#202b31;background:#f6f7f7;font:14px "Segoe UI",Arial,sans-serif;overflow:hidden}
+body,main,aside,#viewport{display:flex}body{height:100vh;height:100dvh;flex-direction:column}main{flex:1;min-height:0}header{display:flex;height:64px;flex-shrink:0;align-items:center;padding:0 24px;gap:26px;border-bottom:1px solid #d5dadb;background:#fff}
+h1{font-size:19px;margin:0;font-weight:650}nav{display:flex;align-items:stretch;height:100%;gap:6px}nav button{padding:0 14px;gap:9px;color:#54646c;border-radius:0;border-bottom:3px solid transparent}nav button.on{color:#006959;border-color:#067c70}
+button,select{background:transparent;color:inherit;font:inherit;border:0;cursor:pointer;border-radius:4px}button{display:inline-flex;justify-content:center;align-items:center;font-weight:600}button svg{width:18px;height:18px;stroke-width:1.75}button:hover,button.active{background:#e2eeeb;color:#006658}button:disabled{opacity:.35}header>span{margin-left:auto;color:#6b542b;background:#fff7e2;border-left:3px solid #d1992d;padding:5px 10px;font-size:13px}
+aside{background:white;border-right:1px solid #d7dddc;flex-direction:column;width:294px;overflow:auto;flex-shrink:0;padding:20px;gap:15px}label,dt,.small{font-size:13px;color:#596970;display:block}select{width:100%;background:#fff;font-size:14px;border:1px solid #bec9c9;color:#19272b;padding:8px 6px;margin-top:5px}input{accent-color:#047969}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row input[type=range]{width:100%;min-width:45px}.row button,.tools button{height:33px;width:33px;flex-shrink:0}.row button{border:1px solid #d6dedd}.muted{color:#637278;font-size:13px;line-height:1.45}
+section{border-top:1px solid #dee5e5;padding-top:15px}h2{font-size:15px;margin:0 0 7px;line-height:1.25}dl{margin:0}dl div{display:flex;justify-content:space-between;padding:6px 0;gap:8px}dd{font-variant-numeric:tabular-nums;margin:0;font-weight:600;text-align:right}
+#viewport{flex:1;min-width:0;position:relative;overflow:hidden;background:#f4f6f6}#viewport>canvas{display:block;width:100%;height:100%;touch-action:none}#viewport>canvas[hidden],[hidden]{display:none!important}
+#cap,#legend{position:absolute;pointer-events:none;background:#f4f6f6ed;padding:6px 10px;left:14px;z-index:1;border-radius:3px}#cap{top:12px;max-width:calc(100% - 88px)}#cap strong{font-size:17px;font-weight:600}#sub{margin-top:5px}#legend{bottom:14px;width:min(410px,calc(100% - 85px))}#bar{height:10px;margin:6px 0 4px;border-radius:1px}#ticks{display:flex;justify-content:space-between;font-size:12px;gap:4px;font-variant-numeric:tabular-nums}
+.tools{position:absolute;right:13px;top:15px;background:#fff;display:flex;flex-direction:column;border:1px solid #c8d1d1;border-radius:5px;padding:3px;gap:2px;box-shadow:0 2px 6px #26393f10}#meshline{display:flex;align-items:center;gap:8px;color:#25383d;font-weight:600}#mesh{margin:1px;height:16px;width:16px}#meta{margin-top:auto}#focus{gap:7px;justify-content:start;padding:5px 0;font-size:13px;color:#05695d;white-space:normal;text-align:left}#reset{display:flex;gap:8px}#reset button{font-size:13px;color:#05695d;padding:6px 3px}
+#stageLabel{font-variant-numeric:tabular-nums}#map{cursor:crosshair}#gl{cursor:grab}#gl:active{cursor:grabbing}
+@media(max-width:780px){header{height:52px;padding:0 12px;gap:12px;justify-content:space-between}h1{font-size:17px}h1 span,header>span{display:none}nav button{padding:0 8px;gap:5px;font-size:13px}main{flex-direction:column}aside{width:100%;height:39%;order:1;border-right:0;border-top:1px solid #cbd4d2;gap:9px;padding:11px 15px}#cap{left:6px;top:6px;max-width:calc(100% - 54px);padding:4px 6px}#cap strong{font-size:14px}#legend{left:5px;bottom:6px;padding:5px 7px;width:calc(100% - 55px)}#sub,.small{font-size:12px}.tools{right:6px;top:6px;padding:2px}.tools button{height:29px;width:29px}label select{margin-top:2px;padding:5px}section{padding-top:8px}#tools button svg{height:16px;width:16px}#bar{margin:4px 0}#ticks{font-size:11px}#stepper{display:flex;gap:10px;align-items:center}#stepper .row:first-child{min-width:96px}#stepper .row:first-child label{display:none}#stepper .row:last-child{flex:1}#meshline{margin:3px 0}#stepper button{height:32px}#reset{gap:16px}}
+@media(max-height:500px) and (orientation:landscape){header{height:42px}main{flex-direction:row}aside{width:246px;height:100%;order:0}#stepper{display:block}#viewport{min-height:200px}}
+.ck{display:flex;align-items:center;gap:7px;margin:9px 0;color:#25383d}.ck input{margin:0;width:16px;height:16px}
+.phase{display:flex;gap:17px}.phase label{display:flex;align-items:center;gap:4px;padding-top:8px}
+#fields{margin-top:-6px}#fields .row{justify-content:start}#fields input[type=number]{font:inherit;width:66px;padding:4px 5px;border:1px solid #bec9c9;border-radius:4px}
+#sourceText{font-size:12px;color:#51616a;margin-top:-3px}#flightOptions .row{margin-top:7px}
+#flightOptions button{font-size:13px;border:1px solid #bec9c9;padding:5px 7px;min-width:0;width:auto;height:auto;min-height:33px;flex:1 1 auto}#flightOptions label{margin-bottom:7px}
+#tracks{height:100%;width:100%;min-height:0;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:inline-size;font-variant-numeric:tabular-nums}
+#tracks canvas{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#tracks #routeMap{height:42%;cursor:default}
+#tracks:not(.withCorr) #routeTop{height:42%}
+#tracks:not(.withCorr) #routeMap{height:100%}
+#tracks #flightPlot{height:58%;min-height:180px}
+#flightPlot{border-top:1px solid #d5dadb}#fieldPanel select,#dataset{min-width:0;width:100%}#flight .smallname{display:none}
+@media(max-width:980px){header>span{display:none}header{gap:10px;padding:0 12px}nav button{padding:0 8px}}
+@media(max-width:590px){header{gap:3px;padding:0 7px}nav{gap:2px}h1{font-size:15px;white-space:nowrap}nav button{padding:0 5px;gap:3px;font-size:12px}nav button svg{width:15px;height:15px}
+#flight .smallname{display:inline}#flight .longname{display:none}#ticks{font-size:10px}#legend{width:calc(100% - 13px)}#fields .row{gap:6px}#fields{margin:0}#flightOptions .row{margin-top:4px}}
+@media(max-width:355px){nav button svg{display:none}#pin{font-size:14px}}
+#corr label,#levelSettings label{margin-bottom:6px}
+#corr{padding-top:7px;border-top:1px solid #e3e7e6}
+#corr input[type=number],#levelSettings input[type=number]{font:inherit;width:85px;padding:5px;border:1px solid #b9c9c8;border-radius:4px}
+#durationOptions{gap:4px;justify-content:space-between}#durationOptions button{font-size:12px;padding:3px;min-height:28px}
+#corrHere,#weakHere,#windowInfo{font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums;color:#4a5e67;margin-top:5px}
+#corrHere{font-weight:600;color:#005d50}#levelSettings{border-top:1px solid #dbe2e2;padding-top:7px}
+#levelSettings .ck{margin:2px 0 6px}
+.phase{gap:9px}
+#tracks.withCorr #routeTop{display:grid;grid-template-columns:minmax(310px,38%) minmax(0,1fr);align-items:center}
+#tracks.withCorr #routeMap{height:clamp(182px,23vh,320px)}
+#tracks.withCorr #flightPlot{height:clamp(198px,27vh,360px)}
+#readings{padding:10px 20px 10px 12px;min-width:0}
+#readings h2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font-size:14px}
+#readings dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+#readings dl div{border-top:1px solid #e1e7e7;align-items:baseline;flex-wrap:wrap;padding:5px 0;gap:2px 6px}
+#readings dt,#readings dd,#windowStatus,#readings h2 span{font-size:12px}
+#readings h2 span,#windowStatus{color:#4b6067;font-weight:400}
+#windowStatus{line-height:1.4;margin-top:3px}
+#readings #pearsonNow.dim{color:#69757a}
+#timeStrip{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:5px 14px;flex-wrap:wrap;padding:6px 12px;background:#eef6f4;border-block:1px solid #cededb;color:#154f47;font-size:12px}
+#diagnostics{padding-bottom:8px}
+.plotHead,.plotKeys{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.plotHead{border-top:1px solid #d5dadb;padding:8px 14px 0;justify-content:space-between;font-size:13px;font-weight:600}
+.plotKeys{font-size:12px;font-weight:500;line-height:17px}
+.plotKeys span,.plotKeys b{white-space:nowrap}
+.key::before{content:"";display:inline-block;width:17px;border-top:2px solid currentColor;vertical-align:middle;margin-right:5px}
+.key.dash::before{border-top-style:dashed}
+#diagnostics canvas{height:clamp(100px,12vh,154px)}
+#diagnostics #lagPlot{height:clamp(158px,21vh,295px)}
+#diagnostics #corrPlot{height:clamp(112px,13vh,168px)}
+#lagScale{display:inline-block;width:95px;height:9px;vertical-align:middle;margin:0 6px}
+#lagHead{padding-bottom:3px}
+#lagHead .plotKeys{gap:4px 13px}
+#lagRead:not(.edgeKey){color:#243d48}
+#lagCaption{display:flex;justify-content:space-between;flex-wrap:wrap;padding:0 14px 8px;gap:4px 12px;color:#51616a;font-size:12px}
+.edgeKey{color:#a44907}.gapKey::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:#e4e8eb;vertical-align:middle}
+#axisCaption{text-align:center;font-size:12px;color:#41525a}
+@container (max-width:850px){
+ #tracks.withCorr #routeTop{grid-template-columns:minmax(280px,49%) minmax(0,1fr)}
+ #readings dl{grid-template-columns:1fr}#readings dl div{padding:2px 0}
+ #tracks.withCorr #routeMap{height:210px}
+}
+@container (max-width:600px){
+ #tracks.withCorr #routeTop{display:block}
+ #readings{padding:5px 12px 9px}#readings dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ #tracks.withCorr #routeMap{height:185px}
+ #readings dl div{flex-direction:column;justify-content:flex-start}
+ .plotHead{padding:7px 10px 0;gap:4px} .plotKeys{gap:3px 11px}
+ #timeStrip{padding:5px 10px}
+}
+#perspective{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#perspective button{font-size:13px;border:1px solid #bec9c9;padding:7px 3px;gap:5px}
+#perspective button.active{border-color:#067c70;background:#e6f4f0;color:#00584f}
+#perspective .small{grid-column:1/-1;font-variant-numeric:tabular-nums}
+#lobeToggle{grid-column:1/-1}
+#lobeControls label+label{margin-top:11px}
+#lobeControls output{float:right;color:#25383d;font-weight:600}
+#lobeControls input[type=range]{width:100%;margin:5px 0 0}
+#lobeControls .ck{margin-bottom:0}
+#weakMap{width:100%;aspect-ratio:2/1;display:block;margin:10px 0 5px}
+#weakLabel{display:flex;align-items:center;gap:6px;color:#514678;margin-bottom:8px;font-size:12px}
+#weakLabel:before{content:'';background:#7266a2;width:11px;height:11px;flex-shrink:0}
+#pairSelect label{flex:1}
+#pairSelect button{align-self:end;height:36px}
+#geometry label+label{margin-top:11px}#geometry output{float:right;color:#25383d;font-weight:600}
+#geometry input{width:100%;margin:7px 0 0}#reset{flex-wrap:wrap;column-gap:10px;row-gap:0;margin-top:5px}#reset button{gap:4px}
+#detail dd{overflow-wrap:anywhere;max-width:65%}#detail dt{align-self:center}
+@media(max-width:780px){#perspective{gap:5px;grid-template-columns:1fr 1fr}#geometry label+label{margin-top:8px}}
+/*extra*/
+</style></head>
+<body>
+<div id="loading" role="status">PC-21 · Streudaten werden geladen …</div>
+<div id="hint" role="tooltip" hidden></div>
+<header><h1>PC-21<span> · Streuanalyse</span></h1>
+<nav><button class="on" id="air"><i data-lucide="plane"></i>Flugzeug</button><button id="far"><i data-lucide="globe"></i>4π-Feld</button><button id="flight"><i data-lucide="route"></i><span class="longname">Flugbahnen</span><span class="smallname">Bahnen</span></button></nav>
+<span>PC-21 · Simulation</span></header>
+<main><aside>
+<label id="datasetLabel">Datensatz<select id="dataset"></select></label>
+<label id="sourceLabel"><span id="sourceName">Beleuchtung · H</span><select id="source"></select></label>
+<label id="illuminationLabel" hidden>Sendepolarisation<select id="illumination"><option>Horizontal (H)</option><option>Vertikal (V)</option></select></label>
+<label id="fieldChoice" hidden>Darstellung<select id="display"><option>RCS</option><option>RCS-Differenz</option><option>E-Pattern</option></select></label>
+<div id="perspective">
+<button id="incidence" title="Vom Sender in Ausbreitungsrichtung der ebenen Welle" aria-pressed="false"><i data-lucide="crosshair"></i>Senderblick</button>
+<button id="form" title="Geometrie ohne Stromfarben" aria-pressed="false"><i data-lucide="mountain"></i>Form</button>
+<button id="lobeToggle" title="Räumliches Fernfeld um die PC-21" aria-pressed="false"><i data-lucide="orbit"></i>3D-Fernfeld</button>
+<span class="small" id="look"></span></div>
+<div id="geometry" hidden>
+<label>Oberfläche<select id="formMode"><option>Streiflicht</option><option>Prüfstreifen</option><option>Höhe z</option><option>Lokales Relief</option><option>Abstand zur Dreiecksansicht</option><option>Stromänderung im Viereck</option></select></label>
+<label id="lampRow">Lichtwinkel <output id="lampOut"></output><input type="range" min="0" max="360" value="128" id="lamp"></label>
+<label id="rangeRow" hidden>Farbbereich <output id="rangeOut"></output><input type="range" min="-2" max="3" step="0.05" id="rangeMm" value="0"></label>
+</div>
+<div id="flightOptions" hidden>
+ <h2>Vorbeiflug · 200 MHz</h2>
+ <label>Flugbahn<select id="track" autocomplete="off"></select></label>
+ <div id="passElevation" class="small"></div>
+ <div class="liveRow">
+  <span class="liveTitle">T-Matrix · live</span>
+  <label>SWE N <select id="passN"><option>10</option><option>20</option><option>24</option><option>30</option><option selected>40</option></select></label>
+ </div>
+ <div class="small" id="liveTime"></div>
+ <label>Empfänger<select id="stationCount">
+  <option value="1">1 · Monostatisch</option><option value="5">5 · Multistatisch</option>
+  <option value="moving">5 · Multidynamic</option>
+
+ </select></label>
+ <div class="row"><label class="ck"><input id="showCorr" type="checkbox">Zeitfenster &amp; Korrelation</label>
+ <button id="toAnalysis" title="Zu den Auswertungen" aria-label="Zu den Auswertungen" hidden><i data-lucide="chart-no-axes-combined"></i></button></div>
+ <div class="passSwitch" role="group" aria-label="Koordinatensystem">
+  <button id="radarView" aria-pressed="true"><i data-lucide="radar"></i>Radar</button>
+  <button id="bodyView" aria-pressed="false"><i data-lucide="plane"></i>Flugzeug</button>
+ </div>
+ <div class="passPol">
+  <label>Sender<select id="passTx"><option>H</option><option>V</option></select></label>
+  <label>Empfang<select id="passRx"><option>Gesamt</option><option>H</option><option>V</option></select></label>
+ </div>
+ <label>Messgröße<select id="passValue"><option>RCS · dBsm</option><option>Streubetrag |F| · m</option><option>Streuphase · Grad</option></select></label>
+ <div id="movingChoice" hidden><label class="ck"><input id="movingDelta" type="checkbox">Modenvergleich · ΔRCS</label></div>
+ <div id="corr" hidden>
+  <label>A / B · monostatischer Vergleich<select id="passPair"><option>N = 30 / N = 40</option><option>N = 24 / N = 40</option><option>Empfang H / V · N = 40</option><option>Sender H / V · N = 40</option><option>N = 10 / N = 40</option><option>N = 20 / N = 40</option></select></label>
+  <label id="diagramChoice">Diagramm im Vergleich<select id="quantity"><option>RCS beider Signale</option><option>RCS-Differenz in dB</option><option>Phasendifferenz</option><option>Relativ mit Pegelgrenze</option><option>Differenz A − B in m²</option></select></label>
+  <label>Ausschnitt<select id="window"><option>Gesamter Flug</option><option>Anflug</option><option>Vorbeiflug ± 15 s</option><option>Größte Pegeldifferenz ± 5 s</option></select></label>
+  <div class="row"><button id="best">Beste |ρ|</button><button id="worst">Schwächste |ρ|</button></div>
+
+<div id="windowControls">
+<div class="row"><label for="duration">Dauer in Sekunden</label><input id="duration" type="number" step="0.05" min="0.05" max="900" value="2"></div>
+<div class="row" id="durationOptions"><button>0,1</button><button>0,5</button><button>1</button><button>2</button><button>5</button><button>10</button><button>30</button></div>
+<div class="row" style="margin:8px 0"><label for="windowEnd">Fensterende [s]</label><input id="windowEnd" type="number" step="any" value="0">
+<button id="lockTime" style="flex:none" title="Fensterende fixieren" aria-pressed="false"><i data-lucide="pin"></i></button></div>
+<div class="row"><label for="lagLimit">Suchbereich τ ± [s]</label><input id="lagLimit" type="number" step="0.05" min="0.05" max="60" value="2"></div>
+<div class="row"><label for="flatLimit">Grau bei Streuung &lt; [dB]</label><input id="flatLimit" type="number" step="0.01" min="0" max="30" value="0.10"></div>
+<label class="ck"><input id="antenna" type="checkbox" checked>Mit Empfangsantenne</label>
+<div id="corrHere"></div><div id="windowInfo"></div></div>
+
+  <div class="muted" id="passStats"></div>
+ </div>
+ <div id="plan"><canvas id="ground" aria-label="Flugweg in der Draufsicht, Nord oben und Ost rechts"></canvas></div>
+ <div class="row"><label class="ck"><input type="checkbox" checked id="returnCross">Radarposition im Feld</label></div>
+</div>
+
+<label id="metriclabel">Messgröße<select id="metric"></select></label>
+<label id="receive" hidden>Empfang<select id="channel"><option>Gesamt</option><option>Horizontal (H)</option><option>Vertikal (V)</option></select></label>
+<div id="lobeControls" hidden>
+<label>Farbe<select id="lobeMode"><option>RCS · dBsm</option><option>Feldbetrag · dBµV/m bei 5 km</option><option>Feldphase · Grad</option></select></label>
+<label>Deckkraft Feld <output id="lobePct"></output><input id="lobeOpacity" type="range" min="0" max="100" value="82"></label>
+<label>Deckkraft Flugzeug <output id="airPct"></output><input id="airOpacity" type="range" min="0" max="100" value="100"></label>
+<label class="ck" title="Schattierung der 3D-Form. Für unbeleuchtete Skalenfarben ausschalten."><input id="relief" type="checkbox" checked>Relieflicht</label>
+<label class="ck"><input id="lobeGrid" type="checkbox" checked>Winkelgitter · 30°</label>
+<label class="ck"><input id="lobeSource" type="checkbox" checked>Richtung zum Sender</label>
+</div>
+<label id="fieldMode" hidden>Elektrisches Fernfeld<select id="fieldUnits"><option>Betrag · dBµV/m bei 5 km</option><option>Betrag · normiert</option><option>Betrag · linear in µV/m</option><option>Phase · Grad</option></select></label>
+<label class="ck" id="scaleChoice" hidden><input type="checkbox" id="lockScale">Gesamt / H / V gleich skalieren</label>
+<div id="stepper"><div class="row"><label id="stepName" for="stage">SWE-Grad</label><strong id="stageLabel"></strong></div>
+<div class="row" style="margin-top:6px"><button id="prev" title="Vorheriger Stand"><i data-lucide="chevron-left"></i></button><input id="stage" aria-label="Rechenstand" type="range" min="0" max="0" step="1" value="0"><button id="next" title="Nächster Stand"><i data-lucide="chevron-right"></i></button></div>
+<div id="stageKeys" role="group" aria-label="Rechenstände"></div></div>
+<div id="fields" hidden>
+<div id="compare">
+<div class="phase"><label><input type="radio" name="difference" checked id="power">Pegel (dB)</label><label><input type="radio" name="difference" id="relative">Relativ (%)</label><label><input type="radio" name="difference" id="phase">Phase (°)</label></div>
+<label class="ck"><input type="checkbox" id="stretch" checked>Farbskala bis P95</label>
+<label class="ck"><input type="checkbox" id="regions">Änderungsregionen</label>
+<div id="regionOptions" hidden><div class="row"><label for="cutoff">Betrag über</label><input type="number" step="0.1" min="0.1" max="180" id="cutoff" value="0.2"><span id="cutUnit">dB</span></div><div class="muted" id="regionShare"></div></div></div>
+<label class="ck"><input type="checkbox" checked id="cross">Richtung zum Sender</label>
+<div id="sourceText"></div><div class="muted" id="sourceRx"></div>
+
+</div>
+<div id="levelSettings" hidden><label class="ck"><input id="shadeWeak" type="checkbox" checked><span id="weakMode">Schwache Pegel markieren</span></label>
+<div class="row"><label for="level">Grenze in dBsm</label><input type="number" id="level" min="-120" max="60" step="1" value="-10"></div>
+<div id="weakPanel" hidden><canvas id="weakMap" width="720" height="361" aria-label="Schwache Pegel im 4π-Feld, separate Maske"></canvas><div id="weakLabel"></div></div>
+<div id="weakHere"></div></div>
+<div id="meshOptions"><label id="meshline"><input type="checkbox" checked id="mesh">Vierecksnetz</label>
+<label class="ck" id="changeLine" hidden title="Orange: Vierecke ohne identisches Gegenstück im anderen Frequenznetz."><input type="checkbox" id="showChanges">Netzunterschiede</label>
+<div class="muted" id="meshDiff" hidden></div>
+<div id="reset"><button id="focus"><i data-lucide="scan"></i>Seitenleitwerk</button><button id="inside" title="Lokale Stromänderung auf der gekrümmten Fläche">Stromdetails</button></div></div>
+<section><h2 id="pin"></h2><dl id="detail"></dl></section>
+<div id="note" class="muted"></div><section id="meta" class="muted"></section>
+</aside>
+<div id="viewport"><canvas id="gl"></canvas><canvas id="map" hidden></canvas>
+
+<div id="tracks" class="passPage" hidden>
+ <div id="passHeading">
+  <strong id="passTitle"></strong><span id="passCoordinates"></span>
+ </div>
+ <canvas id="passMap" aria-label="4π-Streufeld bei aktueller Beleuchtung"></canvas>
+ <div id="passScale"><span id="passUnit"></span><div><div id="passBar"></div><div id="passTicks"></div></div></div>
+ <div id="pose">
+  <div id="poseTop"><b>Fluglage</b><span id="poseAngles"></span></div>
+  <div id="poseFrame">
+   <canvas id="pose3d" aria-label="Drehbare Flugbahn in 3D mit Flugzeug, Radar und Sichtlinie"></canvas>
+   <span id="poseRadar">Radar</span><span id="poseN">N</span><span id="poseE">O</span>
+   <span id="poseTarget" hidden></span>
+  </div>
+  <div id="poseTools">
+   <span id="poseScale"></span>
+   <button id="poseMinus" aria-label="3D verkleinern" title="3D verkleinern"><i data-lucide="minus"></i></button>
+   <button id="posePlus" aria-label="3D vergrößern" title="3D vergrößern"><i data-lucide="plus"></i></button>
+   <button id="poseReset" aria-label="3D-Ansicht zurücksetzen" title="3D-Ansicht zurücksetzen"><i data-lucide="rotate-ccw"></i></button>
+  </div>
+ </div>
+ <div id="scrub">
+  <button id="runPass" title="Abspielen" aria-label="Abspielen" aria-pressed="false"><i data-lucide="play"></i><i data-lucide="pause"></i></button>
+  <select id="passRate" title="Abspieltempo" aria-label="Abspieltempo"><option value="1">1×</option><option value="4">4×</option><option value="10" selected>10×</option></select>
+  <button id="prevFrame" title="Vorherige Position" aria-label="Vorherige Position"><i data-lucide="chevron-left"></i></button>
+  <input id="passFrame" type="range" min="0" max="400" value="200" step="1" aria-label="Flugzeit · 0 s = kleinster Abstand zum Radar">
+  <button id="nextFrame" title="Nächste Position" aria-label="Nächste Position"><i data-lucide="chevron-right"></i></button>
+  <button id="atCPA" title="Kleinster Abstand zum Radar (t = 0)" aria-label="Kleinster Abstand zum Radar"><i data-lucide="locate-fixed"></i></button>
+  <output id="passTime" for="passFrame"></output>
+ </div>
+ <div id="traceHead">
+  <strong id="traceTitle">Monostatische Rückstreuung</strong>
+  <div id="traces"><span id="sumTrace"></span><span id="hTrace"></span><span id="vTrace"></span></div>
+  <div id="sitesLegend" hidden></div>
+  <div id="movingLegend" hidden>−8 <span></span> +8 dB</div>
+ </div>
+ <canvas id="passChart" aria-label="Empfang entlang der Flugbahn · 0 s = kleinster Abstand zum Radar"></canvas>
+ <div id="passAnalysis" hidden>
+  <div class="row"><h2 id="comparisonName"></h2><button id="toPass" title="Zum 4π-Feld" aria-label="Zum 4π-Feld"><i data-lucide="arrow-up"></i></button></div>
+  <div id="pairKey"><span class="key" id="keyA"></span><span class="key dash" id="keyB"></span></div>
+  <div id="windowBasis" class="muted"></div>
+
+  <div id="readings">
+   <h2>A und B <span id="windowTitle"></span></h2>
+   <dl>
+    <div><dt>Pearson r · ohne Versatz</dt><dd id="pearsonNow"></dd></div>
+    <div><dt>Maximum r · Versatz τ</dt><dd id="peakNow"></dd></div>
+    <div><dt>Winkelstrecke</dt><dd id="angleNow"></dd></div>
+    <div><dt>Streuung A / B</dt><dd id="sdNow"></dd></div>
+    <div><dt>Pegeldifferenz · RMS</dt><dd id="rmsNow"></dd></div>
+    <div><dt>Komplexe Feldabweichung</dt><dd id="fieldNow"></dd></div>
+   </dl>
+   <div id="windowStatus"></div>
+  </div>
+
+
+ <div id="timeStrip"><b id="cursorStamp"></b><span id="cursorValues"></span></div>
+ <div class="plotHead" id="quantityHead"><span id="quantityTitle">RCS beider Signale</span></div><canvas id="flightPlot" aria-label="Flugbahnsignal"></canvas>
+ <div id="diagnostics">
+  <div class="plotHead" id="pearsonHead">Pegelkorrelation <div class="plotKeys" id="corrKeys"></div></div>
+  <canvas id="corrPlot" aria-label="Pearson ohne Versatz und maximal mit Versatz"></canvas>
+  <div class="plotHead" id="lagHead">Kreuzkorrelation · τ [s]
+   <div class="plotKeys"><span id="lagRead"></span><span class="key">Bester Versatz</span><span class="edgeKey">● Randmaximum</span>
+    <span class="gapKey">Ohne Wert</span><span>−1<i id="lagScale"></i>+1</span></div>
+  </div>
+  <canvas id="lagPlot" aria-label="Kreuzkorrelation der dB-Pegel nach Zeit und Versatz"></canvas>
+  <div id="lagCaption"><span>A bei t · B bei t + τ</span><span id="lagCount"></span><span id="lagGrid"></span></div>
+  <div id="profiles"></div><div id="axisCaption">Zeit [s] · 0 s = kleinster Abstand zum Radar</div>
+ </div>
+
+ </div>
+</div>
+
+<div id="cap"><strong id="title"></strong><div id="sub" class="small"></div></div>
+<div id="legend"><div class="row"><b id="unit"></b><span id="scale" class="small"></span></div><div id="bar"></div><div id="ticks"></div></div>
+<div class="tools" id="tools">
+<button id="home" title="Gesamtansicht"><i data-lucide="maximize"></i></button><button id="topView" title="Draufsicht"><i data-lucide="arrow-down-to-line"></i></button><button id="side" title="Seitenansicht"><i data-lucide="move-horizontal"></i></button>
+<button id="invert" title="Gegenseite"><i data-lucide="rotate-3d"></i></button>
+<button id="plus" title="Vergrößern"><i data-lucide="zoom-in"></i></button><button id="minus" title="Verkleinern"><i data-lucide="zoom-out"></i></button>
+<button id="pan" title="Ansicht verschieben" aria-pressed="false"><i data-lucide="hand"></i></button>
+</div></div></main>
+<!--blocks-->
+<script>/*three160*/</script><script>/*lucide468*/</script>
+<script>
+"use strict";
+/*packet*/
+async function start(){
+ const D=await unpack(/*model*/);
+ /*scripts*/
+ document.getElementById('loading').remove()
+}
+start().catch(e=>{document.getElementById('loading').textContent='Streudaten nicht verfügbar: '+e.message;console.error(e)});
+</script></body></html>
